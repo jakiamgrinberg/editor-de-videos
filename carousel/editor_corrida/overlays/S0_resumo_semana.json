@@ -1,0 +1,75 @@
+{
+  "name": "S0_resumo_semana.png",
+  "type": "summary",
+  "bg": "sum",
+  "chip": {
+    "day": "SEMANA",
+    "type": "S6 · Pico  ·  06–11 Abr"
+  },
+  "ghost": {
+    "text": "85K",
+    "subtext": "D+2684m",
+    "opacity": 0.4,
+    "isStrength": false,
+    "seriesLabel": "SÉRIES"
+  },
+  "stats": [
+    {
+      "id": 11,
+      "value": "14h20m",
+      "unit": "",
+      "label": "Tempo",
+      "isAlt": false
+    },
+    {
+      "id": 1,
+      "value": "5",
+      "unit": "",
+      "label": "Corridas",
+      "isAlt": false
+    },
+    {
+      "id": 3,
+      "value": "3",
+      "unit": "",
+      "label": "Força",
+      "isAlt": false
+    },
+    {
+      "id": 2,
+      "value": "D+1480",
+      "unit": "m",
+      "label": "Maior Subida",
+      "isAlt": false
+    }
+  ],
+  "zone": {
+    "badges": [],
+    "bpm": ""
+  },
+  "hasZone": false,
+  "botLabel": "Abr 2026",
+  "sumHead": "Semana concluída",
+  "positions": {
+    "ghost": {
+      "dx": -9,
+      "dy": 0
+    },
+    "stat_2": {
+      "dx": 1,
+      "dy": 0
+    },
+    "stat_3": {
+      "dx": 2,
+      "dy": -1
+    },
+    "stat_1": {
+      "dx": 0,
+      "dy": -3
+    },
+    "sumHead": {
+      "dx": 0,
+      "dy": -7
+    }
+  }
+}

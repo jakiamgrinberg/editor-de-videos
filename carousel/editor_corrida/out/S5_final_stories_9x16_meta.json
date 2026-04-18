@@ -1,0 +1,51 @@
+{
+  "input_dir": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2",
+  "overlay": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\overlays\\S5_qui_corrida_z2.png",
+  "overlay_enabled": true,
+  "output": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\out\\S5_final_stories_9x16.mp4",
+  "output_format": "stories_9x16",
+  "ordering": "chronological",
+  "clips": [
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2\\_work\\clips\\DJI_20260319173613_0086_D_c01.mp4",
+      "source": "DJI_20260319173613_0086_D.MP4",
+      "video_idx": 0,
+      "start": 2.344,
+      "clip_dur": 3.5000000000000004,
+      "score": 0.874
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2\\_work\\clips\\DJI_20260319174423_0090_D_c01.mp4",
+      "source": "DJI_20260319174423_0090_D.MP4",
+      "video_idx": 1,
+      "start": 4.412,
+      "clip_dur": 3.5,
+      "score": 0.841
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2\\_work\\clips\\DJI_20260319174514_0091_D_c01.mp4",
+      "source": "DJI_20260319174514_0091_D.MP4",
+      "video_idx": 2,
+      "start": 8.517,
+      "clip_dur": 3.5,
+      "score": 0.764
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2\\_work\\clips\\DJI_20260319175625_0094_D_c01.mp4",
+      "source": "DJI_20260319175625_0094_D.MP4",
+      "video_idx": 3,
+      "start": 5.169,
+      "clip_dur": 3.500000000000001,
+      "score": 0.721
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2\\_work\\clips\\DJI_20260319180517_0097_D_c01.mp4",
+      "source": "DJI_20260319180517_0097_D.MP4",
+      "video_idx": 4,
+      "start": 0.666,
+      "clip_dur": 3.4390000000000005,
+      "score": 0.633
+    }
+  ],
+  "total_duration": 17.439
+}

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranü — Semana 06–12 Abr</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0d0d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 40px 20px;
+    }
+
+    /* ===== FRAME 1:1 ===== */
+    .frame {
+      width: 540px;
+      height: 540px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #0a0a0a;
+    }
+
+    /* ===== SLIDES ===== */
+    .slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+    .slide.active { opacity: 1; pointer-events: all; }
+
+    .bg { position: absolute; inset: 0; }
+    .bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      opacity: 0.35; mix-blend-mode: overlay;
+    }
+
+    /* Backgrounds */
+    .s-sum   .bg { background: radial-gradient(ellipse at 50% 50%, #141414 0%, #0c0c0c 60%, #080808 100%); }
+    .f-sup   .bg { background: radial-gradient(ellipse at 35% 40%, #0c0e18 0%, #08090e 50%, #050608 100%); }
+    .c-regen .bg { background: radial-gradient(ellipse at 30% 40%, #0c1a0c 0%, #070e07 50%, #040804 100%); }
+    .f-pernas.bg { background: radial-gradient(ellipse at 40% 50%, #0e1018 0%, #080a10 50%, #05060c 100%); }
+    /* This selector won't match .f-pernas .bg — fix below */
+    .c-lad   .bg { background: radial-gradient(ellipse at 60% 35%, #1c0e06 0%, #120804 50%, #080604 100%); }
+    .c-z2    .bg { background: radial-gradient(ellipse at 35% 45%, #0a180a 0%, #060e06 50%, #040804 100%); }
+    .f-plio  .bg { background: radial-gradient(ellipse at 60% 40%, #100c18 0%, #090810 50%, #06050c 100%); }
+    .c-b2b1  .bg { background: radial-gradient(ellipse at 50% 30%, #0c1018 0%, #070c12 50%, #04080e 100%); }
+    .c-b2b2  .bg { background: radial-gradient(ellipse at 30% 40%, #16100a 0%, #0c0a06 50%, #080604 100%); }
+
+    /* ===== GHOST ===== */
+    /* Corrida ghost — mais pronunciado */
+    .ghost {
+      position: absolute;
+      right: -8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: rgba(255,255,255,0.40);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ghost-main { font-size: 150px; bottom: 215px; }
+    .ghost-sub  { font-size: 64px;  bottom: 148px; letter-spacing: -0.02em; opacity: 0.75; }
+
+    /* Força ghost — wrapper posiciona, filhos estilizam */
+    .ghost-forca-wrap {
+      position: absolute;
+      right: -4px;
+      bottom: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      user-select: none;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ghost-forca {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 130px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.40);
+      letter-spacing: -0.04em;
+      line-height: 0.85;
+      white-space: nowrap;
+    }
+    .ghost-series {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.40);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      position: absolute;
+      top: 18px; left: 18px; right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(8,8,8,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 100px;
+      padding: 6px 13px;
+      max-width: 370px;
+    }
+    .chip-day {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px; font-weight: 700;
+      color: #22c55e;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .chip.forca .chip-day { color: #60a5fa; }
+    .chip-sep {
+      width: 3px; height: 3px; border-radius: 50%;
+      background: rgba(255,255,255,0.22); flex-shrink: 0;
+    }
+    .chip-type {
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px; font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.03em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .chip.summary {
+      background: rgba(34,197,94,0.22);
+      border-color: rgba(34,197,94,0.6);
+    }
+    .chip.summary .chip-day  { color: #4ade80; }
+    .chip.summary .chip-type { color: rgba(74,222,128,0.9); }
+
+    /* Isotipo — todos os slides */
+    .isotipo {
+      width: 32px; height: 32px;
+      object-fit: contain;
+      filter: url(#rm-white);
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    /* ===== BOTTOM OVERLAY ===== */
+    .bot {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 10;
+      padding: 54px 18px 17px;
+      background: linear-gradient(to top,
+        rgba(7,7,7,0.95) 0%,
+        rgba(7,7,7,0.78) 38%,
+        rgba(7,7,7,0.3) 68%,
+        transparent 100%
+      );
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      margin-bottom: 9px;
+    }
+    .stats.centered {
+      justify-content: center;
+    }
+    .stats.centered .stat {
+      flex: 0 0 auto;
+      align-items: center;
+      text-align: center;
+    }
+    .stat {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+    }
+    .stat + .stat {
+      padding-left: 13px;
+      margin-left: 13px;
+      border-left: 1px solid rgba(255,255,255,0.09);
+    }
+
+    /* Valor padrão */
+    .sv {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px; font-weight: 700;
+      color: #fff;
+      line-height: 1; letter-spacing: -0.02em;
+    }
+    .sv .u { font-size: 12px; color: rgba(255,255,255,0.38); letter-spacing: 0; }
+    .sv.green { color: #22c55e; }
+
+    /* Altimetria — ênfase, centralizada */
+    .sv.alt {
+      font-size: 32px;
+      color: #fff;
+    }
+    .sv.alt .u { font-size: 16px; color: rgba(255,255,255,0.38); }
+
+    /* Coluna altimetria centralizada */
+    .stat.stat-alt {
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Label padrão */
+    .sl {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px; color: rgba(255,255,255,0.36);
+      letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    /* Label altimetria — verde suave com seta */
+    .sl.alt {
+      color: rgba(134,239,172,0.55);
+    }
+
+    /* Coluna zona + bpm — alinhamento consistente */
+    .zone-col {
+      flex: 0;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 5px;
+      padding-left: 13px;
+      margin-left: 13px;
+      border-left: 1px solid rgba(255,255,255,0.09);
+      min-width: 58px;
+      height: 70px;
+    }
+    .zbadge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 100px;
+      padding: 4px 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      align-self: flex-end;
+    }
+    .zdot { width: 4px; height: 4px; border-radius: 50%; }
+    .z1 { background:rgba(96,165,250,.13); border:1px solid rgba(96,165,250,.3); color:#93c5fd; }
+    .z1 .zdot { background:#60a5fa; }
+    .z2 { background:rgba(34,197,94,.13); border:1px solid rgba(34,197,94,.3); color:#4ade80; }
+    .z2 .zdot { background:#22c55e; }
+    .z3 { background:rgba(251,191,36,.13); border:1px solid rgba(251,191,36,.3); color:#fde68a; }
+    .z3 .zdot { background:#fbbf24; }
+    .z4 { background:rgba(249,115,22,.13); border:1px solid rgba(249,115,22,.3); color:#fdba74; }
+    .z4 .zdot { background:#f97316; }
+
+    .zbpm {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px; font-weight: 700;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.02em;
+      width: 100%; text-align: right;
+    }
+
+    /* Label rodapé */
+    .bot-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 9px; color: rgba(255,255,255,0.2);
+      letter-spacing: 0.07em; text-transform: uppercase;
+    }
+    .sum-head {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 9.5px; font-weight: 700;
+      color: #22c55e; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px; opacity: 0.85;
+    }
+
+    /* ===== NAV ===== */
+    .nav { width: 540px; display: flex; align-items: center; justify-content: space-between; }
+    .dots { display: flex; gap: 4px; align-items: center; }
+    .dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      cursor: pointer; transition: all 0.25s;
+    }
+    .dot.on { width: 16px; border-radius: 3px; background: #22c55e; }
+    .arr {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 50%;
+      background: none; color: rgba(255,255,255,0.45);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; transition: all 0.15s;
+    }
+    .arr:hover { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); color: #fff; }
+    .arr-row { display: flex; gap: 5px; }
+    .hint { font-family: 'Inter', sans-serif; font-size: 10px; color: rgba(255,255,255,0.14); letter-spacing: 0.04em; }
+    .note { width: 540px; font-family: 'Inter', sans-serif; font-size: 10px; color: rgba(255,255,255,0.16); line-height: 1.6; }
+    .note strong { color: rgba(34,197,94,0.5); }
+  </style>
+</head>
+<body>
+
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="rm-white" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -1 -1 -1 3 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="frame" id="carousel">
+
+    <!-- ======================
+         S0 — RESUMO (PRIMEIRO)
+         Ghost: 85K + ↑ 2.684m
+    ====================== -->
+    <div class="slide s-sum active">
+      <div class="bg"></div>
+      <!-- Ghost duplo: distância total + altimetria total -->
+      <div class="ghost ghost-main">85K</div>
+      <div class="ghost ghost-sub">D+ 2684m</div>
+      <div class="top-bar">
+        <div class="chip summary">
+          <span class="chip-day">SEMANA</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Semana 6 · Pico &nbsp;·&nbsp; 06–11 Abr</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="sum-head">Semana concluída</div>
+        <div class="stats centered">
+          <div class="stat">
+            <div class="sv">5</div>
+            <div class="sl">Corridas</div>
+          </div>
+          <div class="stat stat-alt">
+            <div class="sv alt">1480<span class="u">m</span></div>
+            <div class="sl alt">Maior Subida</div>
+          </div>
+          <div class="stat">
+            <div class="sv">3</div>
+            <div class="sl">Força</div>
+          </div>
+        </div>
+        <span class="bot-label">Abr 2026</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S1 — SEG 06 ABR
+         FORÇA · Fortalecimento – Superiores
+    ====================== -->
+    <div class="slide f-sup">
+      <div class="bg"></div>
+      <div class="ghost-forca-wrap">
+        <div class="ghost-forca">15</div>
+        <div class="ghost-series">séries</div>
+      </div>
+      <div class="top-bar">
+        <div class="chip forca">
+          <span class="chip-day">SEG</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Fortalecimento – Superiores</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">1h31</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="stat">
+            <div class="sv">426<span class="u"> cal</span></div>
+            <div class="sl">Calorias</div>
+          </div>
+        </div>
+        <span class="bot-label">06 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S2 — TER 07 ABR
+         CORRIDA · Regenerativo
+    ====================== -->
+    <div class="slide c-regen">
+      <div class="bg"></div>
+      <div class="ghost ghost-main">13K</div>
+      <div class="top-bar">
+        <div class="chip">
+          <span class="chip-day">TER</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Regenerativo</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">5'48"</div>
+            <div class="sl">Pace médio</div>
+          </div>
+          <div class="stat stat-alt">
+            <div class="sv alt">128<span class="u">m</span></div>
+            <div class="sl alt">D+</div>
+          </div>
+          <div class="stat">
+            <div class="sv">1h15</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="zone-col">
+            <div class="zbadge z2"><div class="zdot"></div>Z2</div>
+            <div class="zbpm">146 bpm</div>
+          </div>
+        </div>
+        <span class="bot-label">07 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S3 — TER 07 ABR
+         FORÇA · Mobilidade + Pernas
+    ====================== -->
+    <div class="slide f-pernas">
+      <div class="bg" style="background: radial-gradient(ellipse at 40% 50%, #0e1018 0%, #080a10 50%, #05060c 100%);"></div>
+      <div class="ghost-forca-wrap">
+        <div class="ghost-forca">11</div>
+        <div class="ghost-series">séries</div>
+      </div>
+      <div class="top-bar">
+        <div class="chip forca">
+          <span class="chip-day">TER</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Mobilidade + Pernas</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">1h21</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="stat">
+            <div class="sv">412<span class="u"> cal</span></div>
+            <div class="sl">Calorias</div>
+          </div>
+        </div>
+        <span class="bot-label">07 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S4 — QUA 08 ABR
+         CORRIDA · Repetições Ladeira
+    ====================== -->
+    <div class="slide c-lad">
+      <div class="bg"></div>
+      <div class="ghost ghost-main">11K</div>
+      <div class="top-bar">
+        <div class="chip">
+          <span class="chip-day">QUA</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Repetições Ladeira</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">7'56"</div>
+            <div class="sl">Pace médio</div>
+          </div>
+          <div class="stat stat-alt">
+            <div class="sv alt">500<span class="u">m</span></div>
+            <div class="sl alt">D+</div>
+          </div>
+          <div class="stat">
+            <div class="sv">1h31</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="zone-col">
+            <div class="zbadge z2" style="margin-bottom:2px"><div class="zdot"></div>Z2</div>
+            <div class="zbadge z4"><div class="zdot"></div>Z4</div>
+            <div class="zbpm">138 bpm</div>
+          </div>
+        </div>
+        <span class="bot-label">08 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S5 — QUI 09 ABR
+         CORRIDA · Z2 com Ladeira
+    ====================== -->
+    <div class="slide c-z2">
+      <div class="bg"></div>
+      <div class="ghost ghost-main">15K</div>
+      <div class="top-bar">
+        <div class="chip">
+          <span class="chip-day">QUI</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Z2</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">5'36"</div>
+            <div class="sl">Pace médio</div>
+          </div>
+          <div class="stat stat-alt">
+            <div class="sv alt">38<span class="u">m</span></div>
+            <div class="sl alt">D+</div>
+          </div>
+          <div class="stat">
+            <div class="sv">1h24</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="zone-col">
+            <div class="zbadge z2"><div class="zdot"></div>Z2</div>
+            <div class="zbpm">145 bpm</div>
+          </div>
+        </div>
+        <span class="bot-label">09 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S6 — QUI 09 ABR
+         FORÇA · Mobilidade + Pliometria
+    ====================== -->
+    <div class="slide f-plio">
+      <div class="bg"></div>
+      <div class="ghost-forca-wrap">
+        <div class="ghost-forca">12</div>
+        <div class="ghost-series">séries</div>
+      </div>
+      <div class="top-bar">
+        <div class="chip forca">
+          <span class="chip-day">QUI</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Mobilidade + Pliometria</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">1h00</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="stat">
+            <div class="sv">428<span class="u"> cal</span></div>
+            <div class="sl">Calorias</div>
+          </div>
+        </div>
+        <span class="bot-label">09 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S7 — SÁB 11 ABR
+         CORRIDA · Longão B2B Dia 1
+    ====================== -->
+    <div class="slide c-b2b1">
+      <div class="bg"></div>
+      <div class="ghost ghost-main">30K</div>
+      <div class="top-bar">
+        <div class="chip">
+          <span class="chip-day">SÁB</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Longão B2B · Dia 1</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">8'31"</div>
+            <div class="sl">Pace médio</div>
+          </div>
+          <div class="stat stat-alt">
+            <div class="sv alt">1480<span class="u">m</span></div>
+            <div class="sl alt">D+</div>
+          </div>
+          <div class="stat">
+            <div class="sv">4h21</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="zone-col">
+            <div class="zbadge z2" style="margin-bottom:2px"><div class="zdot"></div>Z2</div>
+            <div class="zbadge z3"><div class="zdot"></div>Z3</div>
+            <div class="zbpm">152 bpm</div>
+          </div>
+        </div>
+        <span class="bot-label">11 Abr</span>
+      </div>
+    </div>
+
+    <!-- ======================
+         S8 — DOM 12 ABR
+         CORRIDA · Longão B2B Dia 2
+    ====================== -->
+    <div class="slide c-b2b2">
+      <div class="bg"></div>
+      <div class="ghost ghost-main">15K</div>
+      <div class="top-bar">
+        <div class="chip">
+          <span class="chip-day">DOM</span>
+          <div class="chip-sep"></div>
+          <span class="chip-type">Longão B2B · Dia 2</span>
+        </div>
+        <img class="isotipo" src="../brand/logo-icon-green.png" alt="">
+      </div>
+      <div class="bot">
+        <div class="stats">
+          <div class="stat">
+            <div class="sv">7'40"</div>
+            <div class="sl">Pace médio</div>
+          </div>
+          <div class="stat stat-alt">
+            <div class="sv alt">538<span class="u">m</span></div>
+            <div class="sl alt">D+</div>
+          </div>
+          <div class="stat">
+            <div class="sv">1h55</div>
+            <div class="sl">Duração</div>
+          </div>
+          <div class="zone-col">
+            <div class="zbadge z2"><div class="zdot"></div>Z2</div>
+            <div class="zbpm">142 bpm</div>
+          </div>
+        </div>
+        <span class="bot-label">12 Abr</span>
+      </div>
+    </div>
+
+  </div><!-- /frame -->
+
+  <div class="nav">
+    <span class="hint">← → teclado</span>
+    <div class="dots" id="dots">
+      <div class="dot on" onclick="go(0)"></div>
+      <div class="dot"    onclick="go(1)"></div>
+      <div class="dot"    onclick="go(2)"></div>
+      <div class="dot"    onclick="go(3)"></div>
+      <div class="dot"    onclick="go(4)"></div>
+      <div class="dot"    onclick="go(5)"></div>
+      <div class="dot"    onclick="go(6)"></div>
+      <div class="dot"    onclick="go(7)"></div>
+      <div class="dot"    onclick="go(8)"></div>
+    </div>
+    <div class="arr-row">
+      <button class="arr" onclick="prev()">←</button>
+      <button class="arr" onclick="next()">→</button>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>OVERLAY</strong> — backgrounds são placeholders. Substitua .bg por &lt;video&gt; ou &lt;img&gt; com footage real.
+  </div>
+
+  <script>
+    const N = 9;
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots   = document.querySelectorAll('.dot');
+
+    function go(n) {
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('on');
+      cur = n;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('on');
+    }
+    function next() { go((cur + 1) % N); }
+    function prev() { go((cur + N - 1) % N); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') next();
+      if (e.key === 'ArrowLeft')  prev();
+    });
+  </script>
+
+</body>
+</html>

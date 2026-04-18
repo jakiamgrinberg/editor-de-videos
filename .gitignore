@@ -1,0 +1,11 @@
+node_modules/
+*.MP4
+*.mp4
+*.mov
+*.MOV
+*.task
+carousel/input/
+carousel/out/
+carousel/node_modules/
+carousel/editor_corrida/_thumbs/
+carousel/editor_corrida/ui/web/node_modules/

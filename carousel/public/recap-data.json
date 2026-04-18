@@ -1,0 +1,85 @@
+{
+  "total_duration": 16.0,
+  "clips": [
+    {
+      "session": "S2_ter_corrida_regenerativo",
+      "video": "input/S2_ter_corrida_regenerativo/DJI_20260319173613_0086_D.MP4",
+      "startSec": 2.0
+    },
+    {
+      "session": "S1_seg_forca_superiores",
+      "video": "input/S1_seg_forca_superiores/DJI_20260330202202_0277_D.MP4",
+      "startSec": 18.0
+    },
+    {
+      "session": "S5_qui_corrida_z2",
+      "video": "input/S5_qui_corrida_z2/DJI_20260407173124_0313_D.MP4",
+      "startSec": 3.0
+    },
+    {
+      "session": "S8_dom_corrida_longao2",
+      "video": "input/S8_dom_corrida_longao2/DJI_20260412193919_0010_D.MP4",
+      "startSec": 21.0
+    },
+    {
+      "session": "S3_ter_forca_pernas",
+      "video": "input/S3_ter_forca_pernas/DJI_20260324193155_0145_D.MP4",
+      "startSec": 58.187
+    },
+    {
+      "session": "S2_ter_corrida_regenerativo",
+      "video": "input/S2_ter_corrida_regenerativo/DJI_20260319173827_0089_D.MP4",
+      "startSec": 3
+    },
+    {
+      "session": "S4_qua_corrida_lad",
+      "video": "input/S4_qua_corrida_lad/DJI_20260408175430_0319_D.MP4",
+      "startSec": 5.0
+    },
+    {
+      "session": "S5_qui_corrida_z2",
+      "video": "input/S5_qui_corrida_z2/DJI_20260407173139_0314_D.MP4",
+      "startSec": 7.0
+    },
+    {
+      "session": "S1_seg_forca_superiores",
+      "video": "input/S1_seg_forca_superiores/DJI_20260330203945_0280_D.MP4",
+      "startSec": 18.0
+    },
+    {
+      "session": "S6_qui_forca_pliometria",
+      "video": "input/S6_qui_forca_pliometria/DJI_20260402193557_0285_D.MP4",
+      "startSec": 52.0
+    },
+    {
+      "session": "S3_ter_forca_pernas",
+      "video": "input/S3_ter_forca_pernas/DJI_20260324194332_0147_D.MP4",
+      "startSec": 16.0
+    },
+    {
+      "session": "S4_qua_corrida_lad",
+      "video": "input/S4_qua_corrida_lad/DJI_20260408184209_0322_D.MP4",
+      "startSec": 2.0
+    },
+    {
+      "session": "S6_qui_forca_pliometria",
+      "video": "input/S6_qui_forca_pliometria/DJI_20260402195243_0289_D.MP4",
+      "startSec": 16.0
+    },
+    {
+      "session": "S8_dom_corrida_longao2",
+      "video": "input/S8_dom_corrida_longao2/DJI_20260412203350_0024_D.MP4",
+      "startSec": 21.0
+    },
+    {
+      "session": "S7_sab_corrida_longao1",
+      "video": "input/S7_sab_corrida_longao1/DJI_20260411054923_0338_D.MP4",
+      "startSec": 2.0
+    },
+    {
+      "session": "S7_sab_corrida_longao1",
+      "video": "input/S7_sab_corrida_longao1/DJI_20260411061542_0347_D.MP4",
+      "startSec": 3
+    }
+  ]
+}

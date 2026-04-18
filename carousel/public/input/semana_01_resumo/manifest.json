@@ -1,0 +1,38 @@
+{
+  "type": "summary",
+  "source_project": "semana_01",
+  "summary": {
+    "enabled": true,
+    "duration_sec": 15,
+    "clips_per_session": 1,
+    "clip_duration": 1,
+    "total_duration": 16,
+    "weights": {
+      "motion": 0.6,
+      "pose": 0.4
+    },
+    "exclusions": [
+      {
+        "session_id": "S5_qui_corrida_z2",
+        "video_idx": 1,
+        "start": 3,
+        "end": 4
+      },
+      {
+        "session_id": "S5_qui_corrida_z2",
+        "video_idx": 1,
+        "start": 4,
+        "end": 5
+      },
+      {
+        "session_id": "S5_qui_corrida_z2",
+        "video_idx": 1,
+        "start": 5,
+        "end": 6
+      }
+    ],
+    "pins": [],
+    "manual_order": []
+  },
+  "n_clips": 16
+}

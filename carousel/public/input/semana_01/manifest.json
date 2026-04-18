@@ -1,0 +1,95 @@
+{
+  "days": {
+    "seg": [
+      {
+        "file": "placeholder",
+        "overlay": "S1_seg_forca_superiores.png",
+        "profile": "strength"
+      }
+    ],
+    "ter_corrida": [
+      {
+        "file": "placeholder",
+        "overlay": "S2_ter_corrida_regenerativo.png",
+        "profile": "running"
+      }
+    ],
+    "ter_forca": [
+      {
+        "file": "placeholder",
+        "overlay": "S3_ter_forca_pernas.png",
+        "profile": "strength"
+      }
+    ],
+    "qua": [
+      {
+        "file": "placeholder",
+        "overlay": "S4_qua_corrida_lad.png",
+        "profile": "running"
+      }
+    ],
+    "qui_corrida": [
+      {
+        "file": "placeholder",
+        "overlay": "S5_qui_corrida_z2.png",
+        "profile": "running"
+      }
+    ],
+    "qui_forca": [
+      {
+        "file": "placeholder",
+        "overlay": "S6_qui_forca_pliometria.png",
+        "profile": "strength"
+      }
+    ],
+    "sab": [
+      {
+        "file": "placeholder",
+        "overlay": "S7_sab_corrida_longao1.png",
+        "profile": "running"
+      }
+    ],
+    "dom": [
+      {
+        "file": "placeholder",
+        "overlay": "S8_dom_corrida_longao2.png",
+        "profile": "running"
+      }
+    ]
+  },
+  "summary": {
+    "enabled": true,
+    "duration_sec": 15,
+    "clips_per_session": 1,
+    "clip_duration": 1,
+    "total_duration": 16,
+    "weights": {
+      "motion": 0.6,
+      "pose": 0.4
+    },
+    "exclusions": [
+      {
+        "session_id": "S5_qui_corrida_z2",
+        "video_idx": 1,
+        "start": 3,
+        "end": 4
+      },
+      {
+        "session_id": "S5_qui_corrida_z2",
+        "video_idx": 1,
+        "start": 4,
+        "end": 5
+      },
+      {
+        "session_id": "S5_qui_corrida_z2",
+        "video_idx": 1,
+        "start": 5,
+        "end": 6
+      }
+    ],
+    "pins": [],
+    "manual_order": []
+  },
+  "profile": "running",
+  "summary_session_id": "semana_01_resumo"
+}

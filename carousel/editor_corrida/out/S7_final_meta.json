@@ -1,0 +1,182 @@
+{
+  "input_dir": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S7_sab_corrida_longao1",
+  "overlay": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\overlays\\S7_sab_corrida_longao1.png",
+  "overlay_enabled": true,
+  "output": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\out\\S7_final.mp4",
+  "output_format": "feed_1x1",
+  "ordering": "chronological",
+  "clips": [
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411051414_0323_D_c01_ov.mp4",
+      "source": "DJI_20260411051414_0323_D.MP4",
+      "video_idx": 0,
+      "start": 14.996,
+      "clip_dur": 1.0039999999999996,
+      "score": 0.751,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411051737_0325_D_c01_ov.mp4",
+      "source": "DJI_20260411051737_0325_D.MP4",
+      "video_idx": 1,
+      "start": 24.823,
+      "clip_dur": 0.9969999999999999,
+      "score": 0.433,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411052145_0326_D_c01_ov.mp4",
+      "source": "DJI_20260411052145_0326_D.MP4",
+      "video_idx": 2,
+      "start": 14.457,
+      "clip_dur": 1.0030000000000001,
+      "score": 0.799,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411052351_0327_D_c01_ov.mp4",
+      "source": "DJI_20260411052351_0327_D.MP4",
+      "video_idx": 3,
+      "start": 18.39,
+      "clip_dur": 1.0,
+      "score": 0.665,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411052508_0328_D_c01_ov.mp4",
+      "source": "DJI_20260411052508_0328_D.MP4",
+      "video_idx": 4,
+      "start": 7.749,
+      "clip_dur": 1.0010000000000003,
+      "score": 0.579,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411052808_0330_D_c01_ov.mp4",
+      "source": "DJI_20260411052808_0330_D.MP4",
+      "video_idx": 5,
+      "start": 20.308087591240874,
+      "clip_dur": 1.0739854014598542,
+      "score": 0.831,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411053209_0331_D_c01_ov.mp4",
+      "source": "DJI_20260411053209_0331_D.MP4",
+      "video_idx": 6,
+      "start": 3.652,
+      "clip_dur": 0.9980000000000002,
+      "score": 0.559,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411053338_0332_D_c01_ov.mp4",
+      "source": "DJI_20260411053338_0332_D.MP4",
+      "video_idx": 7,
+      "start": 3.562,
+      "clip_dur": 0.9979999999999998,
+      "score": 0.731,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411053556_0335_D_c01_ov.mp4",
+      "source": "DJI_20260411053556_0335_D.MP4",
+      "video_idx": 8,
+      "start": 23.27217540875912,
+      "clip_dur": 1.5639902828467136,
+      "score": 0.623,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411053824_0336_D_c01_ov.mp4",
+      "source": "DJI_20260411053824_0336_D.MP4",
+      "video_idx": 9,
+      "start": 6.304,
+      "clip_dur": 1.9960000000000004,
+      "score": 0.509,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411054923_0338_D_c01_ov.mp4",
+      "source": "DJI_20260411054923_0338_D.MP4",
+      "video_idx": 10,
+      "start": 2.375,
+      "clip_dur": 2.005,
+      "score": 0.849,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411061442_0346_D_c01_ov.mp4",
+      "source": "DJI_20260411061442_0346_D.MP4",
+      "video_idx": 11,
+      "start": 0.5702774069343066,
+      "clip_dur": 1.8709100894160584,
+      "score": 0.721,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411061542_0347_D_c01_ov.mp4",
+      "source": "DJI_20260411061542_0347_D.MP4",
+      "video_idx": 12,
+      "start": 2.912,
+      "clip_dur": 1.7854611513458023,
+      "score": 0.836,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411070024_0360_D_c01_ov.mp4",
+      "source": "DJI_20260411070024_0360_D.MP4",
+      "video_idx": 13,
+      "start": 17.722316098540144,
+      "clip_dur": 2.0693722390510985,
+      "score": 0.751,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411071025_0362_D_c01_ov.mp4",
+      "source": "DJI_20260411071025_0362_D.MP4",
+      "video_idx": 14,
+      "start": 4.006307908150888,
+      "clip_dur": 2.07291368856444,
+      "score": 0.6,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411072509_0364_D_c01_ov.mp4",
+      "source": "DJI_20260411072509_0364_D.MP4",
+      "video_idx": 15,
+      "start": 11.270931126406591,
+      "clip_dur": 1.8420613188488826,
+      "score": 0.763,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411072953_0365_D_c01_ov.mp4",
+      "source": "DJI_20260411072953_0365_D.MP4",
+      "video_idx": 16,
+      "start": 4.051,
+      "clip_dur": 1.9989999999999997,
+      "score": 0.699,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411081438_0372_D_c01_ov.mp4",
+      "source": "DJI_20260411081438_0372_D.MP4",
+      "video_idx": 17,
+      "start": 13.359,
+      "clip_dur": 2.0009999999999994,
+      "score": 0.689,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S7_sab_corrida_longao1\\clips\\DJI_20260411082606_0374_D_c01_ov.mp4",
+      "source": "DJI_20260411082606_0374_D.MP4",
+      "video_idx": 18,
+      "start": 4.206,
+      "clip_dur": 2.0039999999999996,
+      "score": 0.772,
+      "overlay_applied": true
+    }
+  ],
+  "total_duration": 29.28469417153285
+}

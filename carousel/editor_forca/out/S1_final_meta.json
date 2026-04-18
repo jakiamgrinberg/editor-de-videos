@@ -1,0 +1,41 @@
+{
+  "input_dir": "input/S1_seg_forca_superiores",
+  "overlay": "C:/Users/jakiam/OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA/Área de Trabalho/Ranu/MKT/producao/mockups/export/S1_seg_forca_superiores.png",
+  "output": "out/S1_final.mp4",
+  "ordering": "chronological (video_idx, timestamp)",
+  "clips": [
+    {
+      "path": "input/S1_seg_forca_superiores/_work/clips/DJI_20260330202202_0277_D_c02.mp4",
+      "score": 0.669,
+      "source": "DJI_20260330202202_0277_D.MP4",
+      "video_idx": 0,
+      "start": 4.970799166666667,
+      "primary": false
+    },
+    {
+      "path": "input/S1_seg_forca_superiores/_work/clips/DJI_20260330202202_0277_D_c01.mp4",
+      "score": 0.672,
+      "source": "DJI_20260330202202_0277_D.MP4",
+      "video_idx": 0,
+      "start": 17.5700525,
+      "primary": true
+    },
+    {
+      "path": "input/S1_seg_forca_superiores/_work/clips/DJI_20260330203945_0280_D_c01.mp4",
+      "score": 0.748,
+      "source": "DJI_20260330203945_0280_D.MP4",
+      "video_idx": 1,
+      "start": 11.228293266666668,
+      "primary": true
+    },
+    {
+      "path": "input/S1_seg_forca_superiores/_work/clips/DJI_20260330204839_0281_D_c01.mp4",
+      "score": 0.522,
+      "source": "DJI_20260330204839_0281_D.MP4",
+      "video_idx": 2,
+      "start": 12.3856,
+      "primary": true
+    }
+  ],
+  "total_duration": 10.0
+}

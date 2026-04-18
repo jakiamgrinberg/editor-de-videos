@@ -1,0 +1,65 @@
+{
+  "input_dir": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S2_ter_corrida_regenerativo",
+  "overlay": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\overlays\\S2_ter_corrida_regenerativo.png",
+  "overlay_enabled": true,
+  "output": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\out\\S2_final.mp4",
+  "output_format": "feed_1x1",
+  "ordering": "chronological",
+  "clips": [
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S2_ter_corrida_regenerativo\\clips\\DJI_20260319173613_0086_D_c01_ov.mp4",
+      "source": "DJI_20260319173613_0086_D.MP4",
+      "video_idx": 0,
+      "start": 2.344,
+      "clip_dur": 1.996,
+      "score": 0.874,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S2_ter_corrida_regenerativo\\clips\\DJI_20260319173724_0088_D_c01_ov.mp4",
+      "source": "DJI_20260319173724_0088_D.MP4",
+      "video_idx": 1,
+      "start": 5.708,
+      "clip_dur": 2.002,
+      "score": 0.858,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S2_ter_corrida_regenerativo\\clips\\DJI_20260319173827_0089_D_c01_ov.mp4",
+      "source": "DJI_20260319173827_0089_D.MP4",
+      "video_idx": 2,
+      "start": 3.627,
+      "clip_dur": 2.003,
+      "score": 0.863,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S2_ter_corrida_regenerativo\\clips\\DJI_20260319174423_0090_D_c01_ov.mp4",
+      "source": "DJI_20260319174423_0090_D.MP4",
+      "video_idx": 3,
+      "start": 4.412,
+      "clip_dur": 1.9980000000000002,
+      "score": 0.841,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S2_ter_corrida_regenerativo\\clips\\DJI_20260319175625_0094_D_c01_ov.mp4",
+      "source": "DJI_20260319175625_0094_D.MP4",
+      "video_idx": 4,
+      "start": 5.169,
+      "clip_dur": 2.0010000000000003,
+      "score": 0.721,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S2_ter_corrida_regenerativo\\clips\\DJI_20260319180517_0097_D_c01_ov.mp4",
+      "source": "DJI_20260319180517_0097_D.MP4",
+      "video_idx": 5,
+      "start": 0.666,
+      "clip_dur": 2.004,
+      "score": 0.633,
+      "overlay_applied": true
+    }
+  ],
+  "total_duration": 12.004000000000001
+}

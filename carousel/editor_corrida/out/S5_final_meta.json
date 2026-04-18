@@ -1,0 +1,38 @@
+{
+  "input_dir": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\S5_qui_corrida_z2",
+  "overlay": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\overlays\\S5_qui_corrida_z2.png",
+  "overlay_enabled": true,
+  "output": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\out\\S5_final.mp4",
+  "output_format": "feed_1x1",
+  "ordering": "chronological",
+  "clips": [
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S5_qui_corrida_z2\\clips\\DJI_20260407173124_0313_D_c01_ov.mp4",
+      "source": "DJI_20260407173124_0313_D.MP4",
+      "video_idx": 1,
+      "start": 3.508,
+      "clip_dur": 3.3920000000000003,
+      "score": 0.923,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S5_qui_corrida_z2\\clips\\DJI_20260407173139_0314_D_c01_ov.mp4",
+      "source": "DJI_20260407173139_0314_D.MP4",
+      "video_idx": 2,
+      "start": 7.875,
+      "clip_dur": 3.5,
+      "score": 0.91,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\AppData\\Local\\Temp\\carousel_work\\S5_qui_corrida_z2\\clips\\DJI_20260407173522_0315_D_c01_ov.mp4",
+      "source": "DJI_20260407173522_0315_D.MP4",
+      "video_idx": 3,
+      "start": 3,
+      "clip_dur": 2.7199999999999998,
+      "score": 0.858,
+      "overlay_applied": true
+    }
+  ],
+  "total_duration": 9.612
+}

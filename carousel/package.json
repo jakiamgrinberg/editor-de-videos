@@ -1,0 +1,31 @@
+{
+  "name": "carousel",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "preview": "remotion preview src/index.ts",
+    "render": "remotion render src/index.ts Carousel out/carousel.mp4",
+    "render:recap": "remotion render src/index.ts WeekRecap out/week-recap.mp4",
+    "render:all": "node render-all.js",
+    "still": "remotion still src/index.ts Carousel out/slide.png"
+  },
+  "remotion": {
+    "entryPoint": "src/index.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@remotion/cli": "^4.0.448",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "remotion": "^4.0.448",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "puppeteer": "^24.40.0"
+  }
+}

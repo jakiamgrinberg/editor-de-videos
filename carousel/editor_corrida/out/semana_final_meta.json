@@ -1,0 +1,155 @@
+{
+  "input_dir": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo",
+  "overlay": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\overlays\\S0_resumo_semana.png",
+  "overlay_enabled": true,
+  "output": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\editor_corrida\\out\\semana_final.mp4",
+  "output_format": "feed_1x1",
+  "ordering": "chronological",
+  "clips": [
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260319173613_0086_D_c01_ov.mp4",
+      "source": "S2_ter_corrida_regenerativo/DJI_20260319173613_0086_D.MP4",
+      "video_idx": 0,
+      "start": 2,
+      "clip_dur": 1,
+      "score": 1.3104,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260330202202_0277_D_c01_ov.mp4",
+      "source": "S1_seg_forca_superiores/DJI_20260330202202_0277_D.MP4",
+      "video_idx": 1,
+      "start": 18,
+      "clip_dur": 1,
+      "score": 0.885,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260412193919_0010_D_c01_ov.mp4",
+      "source": "S8_dom_corrida_longao2/DJI_20260412193919_0010_D.MP4",
+      "video_idx": 2,
+      "start": 21,
+      "clip_dur": 1,
+      "score": 1.206,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260324193155_0145_D_c01_ov.mp4",
+      "source": "S3_ter_forca_pernas/DJI_20260324193155_0145_D.MP4",
+      "video_idx": 3,
+      "start": 58.187,
+      "clip_dur": 1.0,
+      "score": 0.6903,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260319173827_0089_D_c01_ov.mp4",
+      "source": "S2_ter_corrida_regenerativo/DJI_20260319173827_0089_D.MP4",
+      "video_idx": 4,
+      "start": 3,
+      "clip_dur": 1,
+      "score": 1.2948,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260408175430_0319_D_c01_ov.mp4",
+      "source": "S4_qua_corrida_lad/DJI_20260408175430_0319_D.MP4",
+      "video_idx": 5,
+      "start": 5,
+      "clip_dur": 1,
+      "score": 1.1532,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260407173139_0314_D_c01_ov.mp4",
+      "source": "S5_qui_corrida_z2/DJI_20260407173139_0314_D.MP4",
+      "video_idx": 6,
+      "start": 7,
+      "clip_dur": 1,
+      "score": 1.365,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260330203945_0280_D_c01_ov.mp4",
+      "source": "S1_seg_forca_superiores/DJI_20260330203945_0280_D.MP4",
+      "video_idx": 7,
+      "start": 18,
+      "clip_dur": 1,
+      "score": 1.2975,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260402193557_0285_D_c01_ov.mp4",
+      "source": "S6_qui_forca_pliometria/DJI_20260402193557_0285_D.MP4",
+      "video_idx": 8,
+      "start": 52,
+      "clip_dur": 1,
+      "score": 0.7746,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260407173522_0315_D_c01_ov.mp4",
+      "source": "S5_qui_corrida_z2/DJI_20260407173522_0315_D.MP4",
+      "video_idx": 9,
+      "start": 3,
+      "clip_dur": 1,
+      "score": 1.2864,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260324194332_0147_D_c01_ov.mp4",
+      "source": "S3_ter_forca_pernas/DJI_20260324194332_0147_D.MP4",
+      "video_idx": 10,
+      "start": 16,
+      "clip_dur": 1,
+      "score": 0.7281,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260408184209_0322_D_c01_ov.mp4",
+      "source": "S4_qua_corrida_lad/DJI_20260408184209_0322_D.MP4",
+      "video_idx": 11,
+      "start": 2,
+      "clip_dur": 1,
+      "score": 1.1376,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260402195243_0289_D_c01_ov.mp4",
+      "source": "S6_qui_forca_pliometria/DJI_20260402195243_0289_D.MP4",
+      "video_idx": 12,
+      "start": 16,
+      "clip_dur": 1,
+      "score": 0.7923,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260412203350_0024_D_c01_ov.mp4",
+      "source": "S8_dom_corrida_longao2/DJI_20260412203350_0024_D.MP4",
+      "video_idx": 13,
+      "start": 21,
+      "clip_dur": 1,
+      "score": 1.191,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260411054923_0338_D_c01_ov.mp4",
+      "source": "S7_sab_corrida_longao1/DJI_20260411054923_0338_D.MP4",
+      "video_idx": 14,
+      "start": 2,
+      "clip_dur": 1,
+      "score": 1.2726,
+      "overlay_applied": true
+    },
+    {
+      "path": "C:\\Users\\jakiam\\OneDrive - AUTOMIND AUTOMACAO INDUSTRIAL LTDA\\Área de Trabalho\\teste\\carousel\\input\\semana_01_resumo\\_work\\clips\\DJI_20260411061542_0347_D_c01_ov.mp4",
+      "source": "S7_sab_corrida_longao1/DJI_20260411061542_0347_D.MP4",
+      "video_idx": 15,
+      "start": 3,
+      "clip_dur": 1,
+      "score": 1.2546,
+      "overlay_applied": true
+    }
+  ],
+  "total_duration": 16.0
+}

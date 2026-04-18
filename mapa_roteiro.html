@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro Córdoba → Villa La Angostura → Buenos Aires</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:#1a1a2e; color:#eee; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+
+header {
+  background:linear-gradient(135deg,#16213e,#0f3460);
+  padding:12px 20px; display:flex; align-items:center; gap:12px;
+  border-bottom:2px solid #e94560; flex-shrink:0;
+}
+header h1 { font-size:1rem; font-weight:700; color:#fff; }
+header span { font-size:0.75rem; color:#a0aec0; }
+
+.layout { display:flex; flex:1; overflow:hidden; }
+#map { flex:1; }
+
+.sidebar {
+  width:310px; background:#16213e; overflow-y:auto;
+  border-left:1px solid #0f3460; display:flex; flex-direction:column; flex-shrink:0;
+}
+
+.options-tabs { display:flex; background:#0f3460; border-bottom:2px solid #e94560; flex-wrap:wrap; flex-shrink:0; }
+.tab {
+  flex:1; padding:8px 3px; text-align:center; font-size:0.63rem; font-weight:700;
+  cursor:pointer; color:#a0aec0; transition:all .2s; border:none; background:none; min-width:55px;
+}
+.tab.active { background:#e94560; color:#fff; }
+.tab:hover:not(.active) { background:#1a1a2e; color:#fff; }
+
+.option-panel { display:none; padding:10px; }
+.option-panel.active { display:block; }
+
+.leg {
+  background:#0f3460; border-radius:8px; padding:9px 11px; margin-bottom:8px;
+  border-left:4px solid #e94560; cursor:pointer; transition:background .2s;
+}
+.leg:hover { background:#1e3a5f; }
+.leg.return { border-left-color:#b794f4; }
+.leg.highlight { border-left-color:#f6c90e; background:#1a1a2e; }
+.leg-header { display:flex; align-items:center; gap:7px; margin-bottom:2px; }
+.leg-icon { font-size:1rem; }
+.leg-title { font-size:0.82rem; font-weight:700; color:#fff; }
+.leg-sub { font-size:0.68rem; color:#a0aec0; }
+.leg-badge { margin-left:auto; font-size:0.58rem; padding:2px 6px; border-radius:10px; font-weight:700; white-space:nowrap; }
+.badge-road { background:#2d6a4f; color:#95d5b2; }
+.badge-air  { background:#1e3a5f; color:#90cdf4; }
+.badge-opt  { background:#5c3317; color:#f6ad55; }
+.badge-ret  { background:#44337a; color:#d6bcfa; }
+.leg-detail { font-size:0.68rem; color:#cbd5e0; line-height:1.4; margin-top:4px; }
+.leg-warn { font-size:0.65rem; color:#f6ad55; margin-top:3px; }
+.leg-tip  { font-size:0.65rem; color:#90cdf4; margin-top:3px; }
+.section-title { font-size:0.6rem; font-weight:700; color:#e94560; letter-spacing:1px; text-transform:uppercase; margin:12px 0 5px; }
+.info-box { background:#0f3460; border-radius:8px; padding:9px 11px; margin-bottom:8px; font-size:0.68rem; color:#cbd5e0; line-height:1.5; }
+.info-box strong { color:#fff; }
+.tip-box { background:#1a3a2e; border:1px solid #2d6a4f; border-radius:8px; padding:9px 11px; margin-bottom:8px; font-size:0.68rem; color:#95d5b2; line-height:1.5; }
+.tip-box strong { color:#4ade80; }
+
+/* MODAL BOTTOM SHEET */
+#modal-overlay {
+  display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:9998;
+  align-items:flex-end; justify-content:flex-end;
+}
+#modal-overlay.open { display:flex; }
+#modal-sheet {
+  width:520px; max-width:100vw; max-height:88vh;
+  background:#16213e; border-radius:16px 16px 0 0; overflow-y:auto;
+  border-top:3px solid #e94560; position:relative;
+  animation:slideUp .3s ease-out;
+}
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+
+.modal-photo-wrap { position:relative; height:200px; overflow:hidden; background:#0f3460; }
+.modal-photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+.modal-photo-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(22,33,62,.92));
+}
+.modal-photo-title {
+  position:absolute; bottom:12px; left:16px; right:50px;
+  font-size:1.2rem; font-weight:800; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,.7);
+}
+.modal-close {
+  position:absolute; top:10px; right:14px; background:rgba(0,0,0,.5);
+  border:none; color:#fff; font-size:1.1rem; cursor:pointer;
+  border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+  z-index:1;
+}
+.modal-close:hover { background:#e94560; }
+
+.modal-body { padding:14px 16px 20px; }
+.modal-desc { font-size:0.75rem; color:#a0aec0; line-height:1.5; margin-bottom:14px; }
+.modal-section { font-size:0.62rem; font-weight:800; color:#e94560; letter-spacing:1.2px; text-transform:uppercase; margin:14px 0 8px; }
+
+/* Transport table */
+.transport-card {
+  background:#0f3460; border-radius:8px; padding:10px 12px; margin-bottom:8px;
+  border-left:4px solid #4dabf7;
+}
+.transport-card.bus  { border-left-color:#95d5b2; }
+.transport-card.car  { border-left-color:#f6ad55; }
+.transport-card.air  { border-left-color:#4dabf7; }
+.tc-header { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.tc-mode { font-size:1rem; }
+.tc-name { font-size:0.82rem; font-weight:700; color:#fff; }
+.tc-price { margin-left:auto; font-size:0.8rem; font-weight:800; color:#f6c90e; }
+.tc-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 10px; }
+.tc-item { font-size:0.68rem; color:#a0aec0; }
+.tc-item span { color:#cbd5e0; font-weight:600; }
+.tc-note { font-size:0.65rem; color:#f6ad55; margin-top:5px; }
+.tc-note.blue { color:#90cdf4; }
+.tc-link { display:inline-block; margin-top:5px; font-size:0.65rem; padding:2px 8px; background:#1e3a5f; color:#90cdf4; border-radius:6px; text-decoration:none; }
+.tc-link:hover { background:#e94560; color:#fff; }
+
+/* Accommodation cards */
+.accom-card {
+  background:#0f3460; border-radius:8px; padding:9px 12px; margin-bottom:7px;
+  display:flex; align-items:flex-start; gap:9px;
+}
+.accom-badge {
+  flex-shrink:0; font-size:0.6rem; font-weight:800; padding:3px 7px;
+  border-radius:6px; margin-top:2px;
+}
+.accom-badge.booking { background:#003580; color:#90cdf4; }
+.accom-badge.airbnb  { background:#ff5a5f; color:#fff; }
+.accom-info { flex:1; min-width:0; }
+.accom-name { font-size:0.78rem; font-weight:700; color:#fff; line-height:1.3; }
+.accom-note { font-size:0.65rem; color:#a0aec0; margin-top:2px; }
+.accom-stars { font-size:0.65rem; color:#f6c90e; }
+.accom-price { flex-shrink:0; font-size:0.82rem; font-weight:800; color:#f6c90e; text-align:right; }
+
+/* Leaflet popups */
+.leaflet-popup-content-wrapper { background:#16213e; color:#eee; border:1px solid #e94560; border-radius:8px; box-shadow:0 4px 20px rgba(0,0,0,.5); }
+.leaflet-popup-tip { background:#16213e; }
+.popup-title { font-weight:700; font-size:0.88rem; color:#fff; margin-bottom:3px; }
+.popup-body  { font-size:0.72rem; color:#a0aec0; line-height:1.4; }
+.popup-btn {
+  display:inline-block; margin-top:7px; font-size:0.65rem; padding:3px 10px;
+  background:#e94560; color:#fff; border-radius:6px; cursor:pointer;
+  border:none; font-weight:700;
+}
+.popup-btn:hover { background:#c73050; }
+.popup-tag { display:inline-block; margin-top:5px; margin-right:4px; font-size:0.62rem; padding:2px 7px; border-radius:10px; font-weight:700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🗺️ Córdoba → VLA → Buenos Aires</h1>
+    <span>Clique em qualquer marcador ou trecho para ver fotos, preços e hospedagem</span>
+  </div>
+</header>
+
+<div class="layout">
+  <div id="map"></div>
+
+  <div class="sidebar">
+    <div class="options-tabs">
+      <button class="tab active" onclick="showTab('base')">Trechos</button>
+      <button class="tab" onclick="showTab('saida')">✈️ BsAs</button>
+      <button class="tab" onclick="showTab('opt1')">⚡ Rápido</button>
+      <button class="tab" onclick="showTab('opt2')">🌄 Bonito</button>
+      <button class="tab" onclick="showTab('opt3')">🚗 Road</button>
+    </div>
+
+    <!-- TRECHOS BASE -->
+    <div class="option-panel active" id="panel-base">
+
+      <div class="section-title">Partida</div>
+      <div class="leg" onclick="openDetail(0)">
+        <div class="leg-header"><span class="leg-icon">🏙️</span>
+          <div><div class="leg-title">Córdoba</div><div class="leg-sub">Origem do roteiro</div></div>
+          <span class="leg-badge badge-road">Origem</span>
+        </div>
+      </div>
+
+      <div class="section-title">Excursão: Traslasierra</div>
+      <div class="leg return" onclick="openDetail(1)">
+        <div class="leg-header"><span class="leg-icon">🚌</span>
+          <div><div class="leg-title">→ San Javier y Yacanto</div><div class="leg-sub">Ônibus ~5h40 · $14–16 USD</div></div>
+          <span class="leg-badge badge-road">Terra</span>
+        </div>
+      </div>
+      <div class="leg return" onclick="openDetail(1)">
+        <div class="leg-header"><span class="leg-icon">🔄</span>
+          <div><div class="leg-title">↩ Volta para Córdoba</div><div class="leg-sub">Ônibus ~5h40 · $14–16 USD</div></div>
+          <span class="leg-badge badge-ret">Retorno</span>
+        </div>
+      </div>
+
+      <div class="section-title">Córdoba → Mendoza</div>
+      <div class="leg" onclick="openDetail(2)">
+        <div class="leg-header"><span class="leg-icon">✈️</span>
+          <div><div class="leg-title">Voo COR → MDZ</div><div class="leg-sub">~1h10 · $31–50 USD</div></div>
+          <span class="leg-badge badge-air">Aéreo</span>
+        </div>
+      </div>
+
+      <div class="section-title">Mendoza → Santiago</div>
+      <div class="leg" onclick="openDetail(4)">
+        <div class="leg-header"><span class="leg-icon">🚌</span>
+          <div><div class="leg-title">Terra via Cristo Redentor</div><div class="leg-sub">7–9h · $24–38 USD</div></div>
+          <span class="leg-badge badge-road">Terra</span>
+        </div>
+        <div class="leg-warn">⚠️ Janela horária · risco de neve</div>
+      </div>
+
+      <div class="section-title">Santiago → Osorno</div>
+      <div class="leg" onclick="openDetail(9)">
+        <div class="leg-header"><span class="leg-icon">✈️</span>
+          <div><div class="leg-title">Voo SCL → ZOS</div><div class="leg-sub">~1h41 · $45–62 USD</div></div>
+          <span class="leg-badge badge-air">Aéreo</span>
+        </div>
+      </div>
+
+      <div class="section-title">Intermediários (Opcional)</div>
+      <div class="leg" onclick="openDetail(6)">
+        <div class="leg-header"><span class="leg-icon">🏕️</span>
+          <div><div class="leg-title">Entre Lagos</div><div class="leg-sub">Ônibus $8–15 · 45min | Carro $38/dia</div></div>
+          <span class="leg-badge badge-opt">Parada</span>
+        </div>
+      </div>
+      <div class="leg" onclick="openDetail(7)">
+        <div class="leg-header"><span class="leg-icon">♨️</span>
+          <div><div class="leg-title">Puyehue / Termas</div><div class="leg-sub">Ônibus $10–18 · 1h30 | Carro $38/dia</div></div>
+          <span class="leg-badge badge-opt">★ Melhor parada</span>
+        </div>
+      </div>
+      <div class="leg" onclick="openDetail(8)">
+        <div class="leg-header"><span class="leg-icon">⛷️</span>
+          <div><div class="leg-title">Antillanca</div><div class="leg-sub">Carro recomendado · ~1h30 Osorno</div></div>
+          <span class="leg-badge badge-opt">Parada</span>
+        </div>
+      </div>
+
+      <div class="section-title">Destino Final</div>
+      <div class="leg" onclick="openDetail(11)">
+        <div class="leg-header"><span class="leg-icon">🏔️</span>
+          <div><div class="leg-title">Villa La Angostura</div><div class="leg-sub">Ônibus $25–46 · 3h35–4h30 | Carro 2h</div></div>
+          <span class="leg-badge badge-road">Destino</span>
+        </div>
+        <div class="leg-tip">💡 Para BsAs: Bariloche BRC (80km) → voo ~2h20</div>
+      </div>
+
+    </div>
+
+    <!-- SAÍDA PARA BUENOS AIRES -->
+    <div class="option-panel" id="panel-saida">
+      <div class="tip-box">
+        <strong>★ Bariloche (BRC) = melhor saída p/ BsAs</strong><br><br>
+        VLA não tem aeroporto. BRC fica ~80 km pela Ruta 231.<br><br>
+        • ~1h de ônibus/transfer VLA → BRC<br>
+        • Voos diretos BRC → AEP (Aeroparque): ~2h20<br>
+        • <strong>14 voos/dia</strong> via Aerolíneas Argentinas<br>
+        • Preço: <strong>$30–63 USD</strong> ida<br><br>
+        Neuquén (NQN) tem voos mas fica ~300 km — descarte.
+      </div>
+      <div class="leg highlight" onclick="openDetail(11)">
+        <div class="leg-header"><span class="leg-icon">🏔️</span><div><div class="leg-title">Villa La Angostura</div></div></div>
+      </div>
+      <div class="leg highlight" style="border-left-color:#b794f4" onclick="openDetail(12)">
+        <div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">→ Bariloche</div><div class="leg-sub">~80 km · ~1h · $10–15 USD</div></div></div>
+      </div>
+      <div class="leg highlight" onclick="openDetail(12)">
+        <div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Bariloche BRC → Buenos Aires AEP</div><div class="leg-sub">~2h20 · $30–63 USD · 14 voos/dia</div></div></div>
+      </div>
+      <div class="leg highlight" onclick="openDetail(13)">
+        <div class="leg-header"><span class="leg-icon">🌆</span><div><div class="leg-title">Buenos Aires</div><div class="leg-sub">Aeroparque AEP (mais central)</div></div></div>
+      </div>
+    </div>
+
+    <!-- OPÇÃO RÁPIDA -->
+    <div class="option-panel" id="panel-opt1">
+      <div class="info-box"><strong>⚡ Opção Eficiente</strong><br>Chega logo à Patagônia andina.</div>
+      <div class="leg highlight" onclick="openDetail(0)"><div class="leg-header"><span class="leg-icon">🏙️</span><div><div class="leg-title">Córdoba</div></div></div></div>
+      <div class="leg highlight return" onclick="openDetail(1)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">↔ San Javier (excursão)</div><div class="leg-sub">$14–16 · ~5h40</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(2)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Voo → Mendoza</div><div class="leg-sub">~1h10 · $31–50</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(4)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">Mendoza → Santiago</div><div class="leg-sub">7–9h · $24–38</div></div></div></div>
+      <div class="leg highlight"><div class="leg-header"><span class="leg-icon">🌙</span><div><div class="leg-title">1 noite Santiago</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(9)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Voo → Osorno</div><div class="leg-sub">~1h41 · $45–62</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(11)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">Osorno → VLA</div><div class="leg-sub">3h35–4h30 · $25–46</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(12)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Bariloche → BsAs</div><div class="leg-sub">~2h20 · $30–63</div></div></div></div>
+    </div>
+
+    <!-- OPÇÃO BONITA -->
+    <div class="option-panel" id="panel-opt2">
+      <div class="info-box"><strong>🌄 Opção Mais Bonita</strong><br>Dois ambientes andinos distintos.</div>
+      <div class="leg highlight" onclick="openDetail(0)"><div class="leg-header"><span class="leg-icon">🏙️</span><div><div class="leg-title">Córdoba</div></div></div></div>
+      <div class="leg highlight return" onclick="openDetail(1)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">↔ San Javier (excursão)</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(2)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Voo → Mendoza</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(4)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">Mendoza → Santiago</div></div></div></div>
+      <div class="leg highlight"><div class="leg-header"><span class="leg-icon">🌙</span><div><div class="leg-title">1 noite Santiago</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(9)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Voo → Osorno</div></div></div></div>
+      <div class="leg highlight" style="border-left-color:#f6ad55" onclick="openDetail(7)"><div class="leg-header"><span class="leg-icon">♨️</span><div><div class="leg-title">1–2 noites Puyehue/Termas</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(11)"><div class="leg-header"><span class="leg-icon">🏔️</span><div><div class="leg-title">Villa La Angostura</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(12)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Bariloche → BsAs</div></div></div></div>
+    </div>
+
+    <!-- OPÇÃO ROADTRIP -->
+    <div class="option-panel" id="panel-opt3">
+      <div class="info-box"><strong>🚗 Opção Roadtrip</strong><br>Carro alugado em Osorno. Máxima liberdade.<br>⚠️ Verificar permissão p/ cruzar fronteira.</div>
+      <div class="leg highlight" onclick="openDetail(0)"><div class="leg-header"><span class="leg-icon">🏙️</span><div><div class="leg-title">Córdoba</div></div></div></div>
+      <div class="leg highlight return" onclick="openDetail(1)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">↔ San Javier (excursão)</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(2)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Voo → Mendoza</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(4)"><div class="leg-header"><span class="leg-icon">🚌</span><div><div class="leg-title">Mendoza → Santiago</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(9)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Voo → Osorno</div></div></div></div>
+      <div class="leg highlight" style="border-left-color:#f6ad55"><div class="leg-header"><span class="leg-icon">🚗</span><div><div class="leg-title">Aluga carro em Osorno</div><div class="leg-sub">~$38–80/dia (Europcar, JB, Mackenna)</div></div></div></div>
+      <div class="leg highlight" style="border-left-color:#f6ad55" onclick="openDetail(6)"><div class="leg-header"><span class="leg-icon">🏕️</span><div><div class="leg-title">Entre Lagos</div></div></div></div>
+      <div class="leg highlight" style="border-left-color:#f6ad55" onclick="openDetail(7)"><div class="leg-header"><span class="leg-icon">♨️</span><div><div class="leg-title">Puyehue</div></div></div></div>
+      <div class="leg highlight" style="border-left-color:#f6ad55" onclick="openDetail(10)"><div class="leg-header"><span class="leg-icon">🛂</span><div><div class="leg-title">Fronteira Cardenal Samoré</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(11)"><div class="leg-header"><span class="leg-icon">🏔️</span><div><div class="leg-title">Villa La Angostura</div></div></div></div>
+      <div class="leg highlight" onclick="openDetail(12)"><div class="leg-header"><span class="leg-icon">✈️</span><div><div class="leg-title">Bariloche → BsAs</div></div></div></div>
+    </div>
+
+  </div><!-- end sidebar -->
+</div><!-- end layout -->
+
+<!-- DETAIL MODAL -->
+<div id="modal-overlay" onclick="closeModal()">
+  <div id="modal-sheet" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const locationData = [
+  /* 0 – Córdoba */
+  { name:"Córdoba", emoji:"🏙️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/4/42/Panorama_Nueva_C%C3%B3rdoba_2012-02-03.jpg",
+    desc:"Segunda maior cidade da Argentina. Hub cultural, universitário e aéreo. Ponto de partida ideal para o roteiro.",
+    transport:[],
+    accommodation:[
+      {cat:"budget", name:"Airbnb – Apto Centro Histórico", type:"airbnb", price:"$35–45/noite", note:"A pé dos pontos turísticos"},
+      {cat:"budget", name:"Hotel San Martín",               type:"booking", stars:3, rating:"8.7", price:"~$48/noite", note:"Próx. Plaza Independencia"},
+      {cat:"mid",    name:"Hotel Aldebar Boutique",          type:"booking", stars:4, rating:"8.7", price:"~$72/noite", note:"Design moderno, centro"},
+      {cat:"mid",    name:"NH Córdoba Urbano",               type:"booking", stars:4, rating:"8.5", price:"~$75/noite", note:"Próx. Cabildo, boa estrutura"},
+      {cat:"top",    name:"Amerian Córdoba Park Hotel",      type:"booking", stars:5, rating:"8.9", price:"~$95/noite", note:"Piscina, spa, Nova Córdoba"},
+      {cat:"top",    name:"InterContinental Córdoba",        type:"booking", stars:5, rating:"9.0", price:"~$180/noite", note:"O melhor da cidade, serviço 5 estrelas"},
+    ]
+  },
+  /* 1 – San Javier y Yacanto */
+  { name:"San Javier y Yacanto", emoji:"🌿",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/3/3a/R%C3%ADo_Mina_Clavero_pasarela.jpg",
+    desc:"Vale de Traslasierra. Serras de Córdoba com clima seco de montanha, rios, piscinas naturais e charme rural.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"Córdoba Coata (via Las Tapias)", price:"$14–16 USD",
+       duration:"~5h40", note:"⚠️ Sem linha direta — conexão obrigatória em Las Tapias.", url:"https://www.rome2rio.com/es/s/C%C3%B3rdoba-Argentina/San-Javier-Provincia-de-C%C3%B3rdoba-Argentina"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Airbnb – Cabaña p/ 2 pessoas",         type:"airbnb", price:"~$40/noite", note:"Simples, confortável, natureza"},
+      {cat:"budget", name:"Casas Rurais / Booking locais",         type:"booking", stars:2, price:"$35–45/noite", note:"Opções simples na região"},
+      {cat:"mid",    name:"Airbnb – Cabaña Romántica nas Serras",  type:"airbnb", rating:"9.0", price:"~$55/noite", note:"Vista para as montanhas, muito bem avaliada"},
+      {cat:"mid",    name:"La Fabrica Moto Hotel",                 type:"airbnb", price:"~$55/noite", note:"Temático, diferente, boa experiência"},
+      {cat:"top",    name:"Airbnb – Casa Histórica Exclusiva",     type:"airbnb", rating:"9.2", price:"~$90/noite", note:"Espaço amplo, jardim, melhor avaliada da área"},
+      {cat:"top",    name:"Airbnb – Villa com piscina privativa",  type:"airbnb", price:"~$110/noite", note:"Luxo no interior de Córdoba"},
+    ]
+  },
+  /* 2 – Mendoza */
+  { name:"Mendoza", emoji:"🍇",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/5/53/Downtown_Mendoza.jpg",
+    desc:"Capital vinícola da Argentina ao pé dos Andes. Imperdível: rota de vinhos, piscinas naturais e vista dos picos nevados.",
+    transport:[
+      {type:"air", icon:"✈️", operator:"Aerolíneas Argentinas / LATAM", price:"$31–50 USD",
+       duration:"~1h10", note:"Voos diretos COR → MDZ várias vezes ao dia. Reserve com antecedência para melhores preços.", url:"https://www.kayak.com/flight-routes/Cordoba-Pajas-Blancas-COR/Mendoza-El-Plumerillo-MDZ"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Hotel San Martín Mendoza",   type:"booking", stars:3, rating:"8.7", price:"~$48/noite", note:"Centro, Plaza Independencia"},
+      {cat:"budget", name:"La Magdalena B&B",           type:"booking", stars:3, rating:"8.3", price:"~$48/noite", note:"Aconchegante, bom café da manhã"},
+      {cat:"mid",    name:"Argentino Hotel",            type:"booking", stars:4, rating:"8.6", price:"~$125/noite", note:"Piscina, restaurante, frente à plaza"},
+      {cat:"mid",    name:"Hualta – Hilton Curio",      type:"booking", stars:4, rating:"8.8", price:"~$148/noite", note:"Quartos espaçosos, café excepcional"},
+      {cat:"top",    name:"Diplomatic Hotel",           type:"booking", stars:5, rating:"9.1", price:"~$196/noite", note:"Melhor avaliado. Centro, 3.855 avaliações"},
+      {cat:"top",    name:"Park Hyatt Mendoza",         type:"booking", stars:5, rating:"8.9", price:"~$370/noite", note:"Spa, cassino, piscina. Plaza Independencia"},
+    ]
+  },
+  /* 3 – Paso Cristo Redentor */
+  { name:"Paso Cristo Redentor", emoji:"⛰️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/2/26/Montaje_de_Osorno%2C_versi%C3%B3n_2.jpg",
+    desc:"Travessia andina clássica a ~3.832m de altitude. Um dos cenários mais épicos da América do Sul. Fronteira Argentina–Chile.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"CATA / Andesmar / Buses Ahumada / Tramat", price:"$24–38 USD",
+       duration:"7–9h", note:"⚠️ Opera com janela horária. Risco de fechamento por neve em meses frios (maio–agosto).", url:"https://www.busbud.com/en/bus-mendoza-santiago/r/66phcu-66jcf4"},
+      {type:"car", icon:"🚗", operator:"Locadoras em Mendoza + autorização especial", price:"~$40–80/dia",
+       duration:"~5–6h drive", note:"⚠️ Cruzar fronteira com carro alugado exige autorização prévia. Consulte locadora antes.", url:""}
+    ],
+    accommodation:[]
+  },
+  /* 4 – Santiago */
+  { name:"Santiago", emoji:"🏙️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/2/21/Palacio_de_La_Moneda_-_miguelreflex.jpg",
+    desc:"Capital do Chile. Escala natural entre Mendoza e o sul. Vale explorar o centro histórico, Cerro San Cristóbal e bairro Lastarria.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"CATA / Andesmar / Buses Ahumada", price:"$24–38 USD",
+       duration:"7–9h", note:"Partida de Mendoza. Chega no Terminal Alameda ou San Borja.", url:"https://www.busbud.com/en/bus-mendoza-santiago/r/66phcu-66jcf4"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Hotel De Blasis & Cowork",   type:"booking", stars:3, rating:"8.5", price:"~$59/noite", note:"Centro, ótima localização"},
+      {cat:"budget", name:"Hotel Casa Zañartu",          type:"booking", stars:3, rating:"8.3", price:"~$62/noite", note:"Histórico, próx. Plaza de Armas"},
+      {cat:"mid",    name:"Hotel Diego de Velazquez",    type:"booking", stars:4, rating:"8.4", price:"~$82/noite", note:"Bom custo-benefício central"},
+      {cat:"mid",    name:"Mercure Santiago Centro",     type:"booking", stars:4, rating:"8.5", price:"~$95/noite", note:"Próx. metro, Cerro Santa Lucía"},
+      {cat:"top",    name:"W Santiago",                  type:"booking", stars:5, rating:"8.9", price:"~$250/noite", note:"Design arrojado, bairro El Golf"},
+      {cat:"top",    name:"Hotel Singular Santiago",     type:"booking", stars:5, rating:"9.2", price:"~$380/noite", note:"O melhor avaliado de Santiago"},
+    ]
+  },
+  /* 5 – SCL Aeroporto */
+  { name:"Aeroporto SCL (Santiago)", emoji:"✈️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/2/21/Palacio_de_La_Moneda_-_miguelreflex.jpg",
+    desc:"Aeroporto Internacional Arturo Merino Benítez. Ponto de embarque para Osorno. Metrô conecta ao centro em ~50 min.",
+    transport:[], accommodation:[]
+  },
+  /* 6 – Entre Lagos */
+  { name:"Entre Lagos", emoji:"🏕️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/a/af/Lago_Constancia_Parque_Nacional_Puyehue_35.jpg",
+    desc:"Pequena cidade à beira do Lago Puyehue no eixo Osorno–Puyehue. Boa parada para descansar antes da fronteira.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"Andesmar / Tur-Bus (desde Osorno)", price:"$8–15 USD",
+       duration:"~45 min", note:"No eixo Osorno–Puyehue pela Ruta 215.", url:"https://www.recorrido.cl/en/bus/osorno/villa-la-angostura"},
+      {type:"car", icon:"🚗", operator:"Europcar / JB Rent a Car / Mackenna (Osorno)", price:"$38–80/dia",
+       duration:"~40 min drive", note:"Rota cênica Ruta 215. Liberdade de parar em mirantes e praias do lago.", url:"https://www.jbrentacar.cl"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Airbnb – Cabaña simples à beira do lago", type:"airbnb", price:"$35–45/noite", note:"Vista Lago Puyehue, econômico"},
+      {cat:"budget", name:"Hospedaje local Entre Lagos",             type:"booking", stars:2, price:"~$40/noite", note:"Simples, central, funcional"},
+      {cat:"mid",    name:"Airbnb – Casa com jardim e vista",        type:"airbnb", rating:"8.8", price:"~$55/noite", note:"Tranquilo, bom para descanso"},
+      {cat:"mid",    name:"Hotel Entre Lagos",                       type:"booking", stars:3, price:"~$60/noite", note:"Melhor estrutura da cidade"},
+      {cat:"top",    name:"Airbnb – Cabaña premium lago",            type:"airbnb", rating:"9.1", price:"~$80/noite", note:"Deck sobre o lago, bem avaliada"},
+      {cat:"top",    name:"Lodge & Spa Lago Puyehue",                type:"booking", stars:4, price:"~$110/noite", note:"Spa, vista lago, melhor da região"},
+    ]
+  },
+  /* 7 – Puyehue / Termas */
+  { name:"Puyehue / Termas de Puyehue", emoji:"♨️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/a/af/Lago_Constancia_Parque_Nacional_Puyehue_35.jpg",
+    desc:"Parque Nacional Puyehue com floresta valdiviana densa, trilhas, cachoeiras e as famosas termas. A melhor parada intermediária do roteiro.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"Andesmar / Tur-Bus (desde Osorno)", price:"$10–18 USD",
+       duration:"~1h30", note:"Ruta 215. Parada diretamente na entrada do Parque Nacional.", url:"https://www.recorrido.cl/en/bus/osorno/villa-la-angostura"},
+      {type:"car", icon:"🚗", operator:"Europcar / JB Rent a Car / Mackenna (Osorno)", price:"$38–80/dia",
+       duration:"~1h drive", note:"Melhor opção para explorar trilhas, mirantes e cachoeiras dentro do parque.", url:"https://www.jbrentacar.cl"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Airbnb – Cabaña próxima ao parque",     type:"airbnb", price:"$45–60/noite", note:"Acesso fácil ao Parque Nacional"},
+      {cat:"budget", name:"Termas de Aguas Calientes",             type:"booking", stars:3, rating:"8.0", price:"~$80/noite", note:"Acesso às termas incluso"},
+      {cat:"mid",    name:"Antillanca Cabañas",                    type:"booking", stars:3, rating:"8.2", price:"$85–100/noite", note:"Vista vulcão Casablanca, área ski"},
+      {cat:"mid",    name:"Hotel Bosque Nativo",                   type:"booking", stars:3, rating:"8.4", price:"~$90/noite", note:"Floresta nativa valdiviana"},
+      {cat:"top",    name:"Gran Hotel Puyehue",                    type:"booking", stars:4, rating:"8.8", price:"~$165/noite", note:"Tradicional, junto ao parque"},
+      {cat:"top",    name:"Termas Puyehue Wellness & Spa Resort",  type:"booking", stars:5, rating:"9.0", price:"$215–360/noite", note:"O melhor. Termas privativas, spa completo"},
+    ]
+  },
+  /* 8 – Antillanca */
+  { name:"Antillanca", emoji:"⛷️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/a/af/Lago_Constancia_Parque_Nacional_Puyehue_35.jpg",
+    desc:"Centro de ski e montanha associado ao Parque Puyehue. Paisagem andina marcada com vista do vulcão. Bom para um dia de montanha antes de cruzar.",
+    transport:[
+      {type:"car", icon:"🚗", operator:"Aluguel Osorno / continuação desde Puyehue", price:"$38–80/dia",
+       duration:"~1h30 de Osorno", note:"Estrada dentro do parque. Carro é o modo mais prático e recomendado.", url:"https://www.jbrentacar.cl"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Airbnb – Cabaña de montanha",     type:"airbnb", price:"$50–65/noite", note:"Atmosfera de altitude"},
+      {cat:"mid",    name:"Antillanca Cabañas & Hotel",       type:"booking", stars:3, rating:"8.2", price:"$70–100/noite", note:"Dentro do parque, vista vulcão"},
+      {cat:"top",    name:"Airbnb – Chalé premium Antillanca",type:"airbnb", rating:"9.0", price:"~$120/noite", note:"Melhor avaliada na área do vulcão"},
+    ]
+  },
+  /* 9 – Osorno ZOS */
+  { name:"Osorno (Aeroporto ZOS)", emoji:"✈️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/2/26/Montaje_de_Osorno%2C_versi%C3%B3n_2.jpg",
+    desc:"Cidade base no Lago District chileno. Aeroporto Carlos Hott Siebert (ZOS). Ponto de chegada e retirada de carro para a etapa final.",
+    transport:[
+      {type:"air", icon:"✈️", operator:"LATAM / Sky Airline", price:"$45–62 USD",
+       duration:"~1h41", note:"Voo direto SCL → ZOS. Sky opera 8 voos/semana. Melhor preço reservando ~40 dias antes.", url:"https://www.omio.com.ar/vuelos/santiago/osorno-3eh7e"}
+    ],
+    accommodation:[]
+  },
+  /* 10 – Paso Samoré */
+  { name:"Paso Cardenal Samoré", emoji:"🛂",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/a/a6/Paso_Puyehue.JPG",
+    desc:"Fronteira Chile–Argentina entre florestas e lagos andinos. Ruta 215 (Chile) continua como Ruta 231 (Argentina). Processo tranquilo na maioria dos dias.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"Andesmar / Via Tac (desde Osorno)", price:"$25–46 USD",
+       duration:"3h35–4h30", note:"Inclui cruzamento de fronteira. Saídas às 08:45 (Andesmar) e 10:30 (Andesmar Chile).", url:"https://www.busbud.com/en/bus-osorno-province-villa-la-angostura/r/62gcpv-62v01g"},
+      {type:"car", icon:"🚗", operator:"Carro alugado em Osorno (Europcar, JB, Mackenna)", price:"$38–80/dia",
+       duration:"~2h drive", note:"⚠️ Verificar autorização p/ cruzar fronteira com carro alugado antes de contratar.", url:"https://www.jbrentacar.cl"}
+    ],
+    accommodation:[]
+  },
+  /* 11 – Villa La Angostura */
+  { name:"Villa La Angostura", emoji:"🏔️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/b/b5/Villa_La_Angostura_Montaje.jpg",
+    desc:"Destino principal do roteiro. Bosque de arrayanes, Parque Nacional Los Arrayanes, margens do Nahuel Huapi e porta de entrada para a Ruta de los 7 Lagos.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"Andesmar / Via Tac (desde Osorno)", price:"$25–46 USD",
+       duration:"3h35–4h30", note:"Via Paso Cardenal Samoré. Operadoras: Andesmar e Via Tac.", url:"https://www.busbud.com/en/bus-osorno-province-villa-la-angostura/r/62gcpv-62v01g"},
+      {type:"car", icon:"🚗", operator:"Carro alugado em Osorno", price:"$38–80/dia",
+       duration:"~2h drive", note:"⚠️ Verificar permissão p/ cruzar fronteira. Vantagem: paradas livres em Puyehue e mirantes.", url:"https://www.jbrentacar.cl"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"La Roca de la Patagonia",           type:"booking", stars:3, rating:"8.8", price:"~$79/noite", note:"Ótimo custo-benefício, bem avaliado"},
+      {cat:"budget", name:"Melewe",                            type:"booking", stars:3, rating:"8.5", price:"~$79/noite", note:"Econômico, boa localização central"},
+      {cat:"mid",    name:"Encanto del Rio",                   type:"booking", stars:4, rating:"8.9", price:"~$142/noite", note:"À beira do Rio Correntoso, linda vista"},
+      {cat:"mid",    name:"El Bosque by DOT Tradition",        type:"booking", stars:4, rating:"8.7", price:"~$160/noite", note:"Rodeado de bosque nativo"},
+      {cat:"top",    name:"Calfuco Wine Hotel & Spa",          type:"booking", stars:5, rating:"9.4", price:"~$310/noite", note:"Nota 9.4 — À beira do Nahuel Huapi, spa"},
+      {cat:"top",    name:"Las Balsas Gourmet Hotel & Spa",    type:"booking", stars:5, rating:"9.4", price:"$500+/noite", note:"Nota 9.4 — O melhor da Patagônia andina"},
+    ]
+  },
+  /* 12 – Bariloche */
+  { name:"Bariloche (BRC) ★ Saída p/ BsAs", emoji:"✈️",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/1/16/Catedral_desde_el_Lago_Nahuel_Huapi_-_panoramio.jpg",
+    desc:"San Carlos de Bariloche. ~80 km de VLA. Aeroporto BRC com 14 voos/dia para Buenos Aires. O melhor ponto de embarque do roteiro.",
+    transport:[
+      {type:"bus", icon:"🚌", operator:"Ônibus / transfer VLA → BRC", price:"$10–15 USD",
+       duration:"~1h", note:"~80 km pela Ruta 231 / Ruta 40. Vários serviços diários.", url:""},
+      {type:"air", icon:"✈️", operator:"Aerolíneas Argentinas / LATAM", price:"$30–63 USD",
+       duration:"~2h20", note:"14 voos/dia para Aeroparque AEP (mais central). Aerolíneas opera a maioria.", url:"https://www.kayak.com/flight-routes/San-Carlos-de-Bariloche-Teniente-Luis-Candelaria-BRC/Buenos-Aires-BUE"}
+    ],
+    accommodation:[
+      {cat:"budget", name:"Hotel Ecoski by Bund",              type:"booking", stars:3, rating:"8.6", price:"~$81/noite", note:"Novo, bem localizado, centro"},
+      {cat:"budget", name:"Huinid Pioneros Hotel",             type:"booking", stars:3, rating:"8.4", price:"~$81/noite", note:"Custo-benefício sólido"},
+      {cat:"mid",    name:"Huinid Bustillo Hotel Spa",         type:"booking", stars:4, rating:"8.9", price:"~$170/noite", note:"Spa, excelente avaliação"},
+      {cat:"mid",    name:"Hotel Panamericano Bariloche",      type:"booking", stars:4, rating:"8.3", price:"~$171/noite", note:"Piscina coberta, spa, à beira do lago"},
+      {cat:"top",    name:"Llao Llao Resort Golf & Spa",       type:"booking", stars:5, rating:"9.0", price:"~$279/noite", note:"Ícone da Patagônia. Vista épica do lago"},
+      {cat:"top",    name:"Charming Luxury Lodge & Spa",       type:"booking", stars:5, rating:"9.4", price:"~$530/noite", note:"Nota 9.4 — O mais bem avaliado de Bariloche"},
+    ]
+  },
+  /* 13 – Buenos Aires */
+  { name:"Buenos Aires", emoji:"🌆",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Puerto_Madero%2C_Buenos_Aires_%2840689219792%29_%28cropped%29.jpg",
+    desc:"Capital da Argentina. Chegada pelo Aeroparque Jorge Newbery (AEP) — mais central, a 10 min do bairro Palermo. Fim do roteiro.",
+    transport:[
+      {type:"air", icon:"✈️", operator:"Aerolíneas Argentinas / LATAM", price:"$30–63 USD",
+       duration:"~2h20", note:"Desde Bariloche (BRC). 14 voos/dia para Aeroparque (AEP). Prefira AEP — mais próximo ao centro.", url:"https://www.kayak.com/flight-routes/San-Carlos-de-Bariloche-Teniente-Luis-Candelaria-BRC/Buenos-Aires-BUE"}
+    ],
+    accommodation:[]
+  },
+];
+
+/* ===================== MAP ===================== */
+const coords = [
+  [-31.4135,-64.1810], // 0 Córdoba
+  [-32.5900,-65.0100], // 1 San Javier
+  [-32.8908,-68.8272], // 2 Mendoza
+  [-32.835, -70.055 ], // 3 Paso Cristo Redentor
+  [-33.4489,-70.6693], // 4 Santiago
+  [-33.3928,-70.7858], // 5 SCL
+  [-40.6768,-72.5947], // 6 Entre Lagos
+  [-40.6667,-72.2000], // 7 Puyehue
+  [-40.7667,-72.1500], // 8 Antillanca
+  [-40.6112,-73.0610], // 9 Osorno ZOS
+  [-40.7452,-71.9981], // 10 Samoré
+  [-40.7597,-71.6458], // 11 VLA
+  [-41.1518,-71.1576], // 12 Bariloche
+  [-34.6037,-58.3816], // 13 BsAs
+];
+const colors = [
+  "#e94560","#f6ad55","#e94560","#f6c90e","#e94560","#4dabf7",
+  "#f6ad55","#f6ad55","#f6ad55","#4dabf7","#e94560","#95d5b2",
+  "#b794f4","#90cdf4"
+];
+
+const map = L.map('map',{zoomControl:true}).setView([-36.5,-68.0],5);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+  attribution:'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics', maxZoom:19
+}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{
+  attribution:'', maxZoom:19, opacity:0.7
+}).addTo(map);
+
+function makeIcon(emoji,color){
+  return L.divIcon({
+    className:'',
+    html:`<div style="background:${color};border:2px solid #fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;box-shadow:0 2px 8px rgba(0,0,0,.6);cursor:pointer">${emoji}</div>`,
+    iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-22]
+  });
+}
+
+locationData.forEach((loc,i)=>{
+  const m = L.marker(coords[i],{icon:makeIcon(loc.emoji,colors[i])}).addTo(map);
+  m.bindPopup(`
+    <div class="popup-title">${loc.emoji} ${loc.name}</div>
+    <div class="popup-body">${loc.desc.substring(0,90)}…</div>
+    <button class="popup-btn" onclick="openDetail(${i});document.querySelector('#map').dispatchEvent(new Event('closePopup'))">Ver detalhes, preços e hospedagem →</button>
+  `);
+  m.on('click',()=>{ setTimeout(()=>{}, 0); });
+});
+
+/* ===================== ROUTES ===================== */
+function poly(pts,color,dash,w){
+  L.polyline(pts,{color,weight:w||3,dashArray:dash||null,opacity:.9}).addTo(map);
+}
+poly([[-31.4135,-64.1810],[-32.1,-64.6],[-32.59,-65.01]],                        '#b794f4','8,4');
+poly([[-31.4135,-64.1810],[-32.0,-66.0],[-32.8908,-68.8272]],                    '#4dabf7','2,6');
+poly([[-32.8908,-68.8272],[-32.87,-69.2],[-32.85,-69.8],[-32.835,-70.055],[-32.95,-70.35],[-33.1,-70.55],[-33.4489,-70.6693]], '#f6c90e','6,4');
+poly([[-33.3928,-70.7858],[-35.5,-71.5],[-37.8,-72.0],[-39.5,-72.8],[-40.6112,-73.0610]], '#4dabf7','2,6');
+poly([[-40.6112,-73.0610],[-40.6768,-72.5947],[-40.6667,-72.2000],[-40.7667,-72.1500],[-40.7452,-71.9981],[-40.7597,-71.6458]], '#95d5b2','6,4');
+poly([[-40.7597,-71.6458],[-40.9,-71.5],[-41.1518,-71.1576]],                    '#b794f4','6,4');
+poly([[-41.1518,-71.1576],[-39.0,-67.0],[-36.0,-63.0],[-34.6037,-58.3816]],      '#b794f4','2,6');
+
+/* ===================== LEGEND ===================== */
+const legend = L.control({position:'bottomleft'});
+legend.onAdd=()=>{
+  const d=L.DomUtil.create('div');
+  d.style.cssText='background:#16213e;padding:9px 13px;border-radius:8px;border:1px solid #0f3460;font-size:0.68rem;color:#cbd5e0;line-height:1.9';
+  d.innerHTML=`
+    <div><span style="color:#b794f4">┄┄</span> Ônibus COR ↔ San Javier</div>
+    <div><span style="color:#4dabf7">┄┄</span> Voos domésticos</div>
+    <div><span style="color:#f6c90e">──</span> Terra Mendoza→Santiago</div>
+    <div><span style="color:#95d5b2">──</span> Terra Osorno→VLA</div>
+    <div><span style="color:#b794f4">──</span> VLA→Bariloche→BsAs</div>
+    <div style="margin-top:4px;font-size:0.6rem;color:#a0aec0">Clique nos marcadores para detalhes</div>
+  `;
+  return d;
+};
+legend.addTo(map);
+
+/* ===================== CONVERSÃO USD → R$ ===================== */
+const RATE = 5.0; // US$ 1 = R$ 5,00 (cotação 17/04/2026)
+
+function toReal(str) {
+  if (!str) return str;
+  // range: $14–16 ou $14-16
+  str = str.replace(/\$(\d+(?:\.\d+)?)\s*[–\-]\s*(\d+(?:\.\d+)?)/g, (m, a, b) =>
+    `R$ ${Math.round(parseFloat(a)*RATE).toLocaleString('pt-BR')}–${Math.round(parseFloat(b)*RATE).toLocaleString('pt-BR')}`
+  );
+  // valor com + ex: $250+
+  str = str.replace(/~?\$(\d+(?:\.\d+)?)\+/g, (m, a) =>
+    `${m.startsWith('~')?'~':''}R$ ${Math.round(parseFloat(a)*RATE).toLocaleString('pt-BR')}+`
+  );
+  // valor simples com ~ ex: ~$75
+  str = str.replace(/~\$(\d+(?:\.\d+)?)/g, (m, a) =>
+    `~R$ ${Math.round(parseFloat(a)*RATE).toLocaleString('pt-BR')}`
+  );
+  // valor simples ex: $75 ou a partir $20
+  str = str.replace(/\$(\d+(?:\.\d+)?)/g, (m, a) =>
+    `R$ ${Math.round(parseFloat(a)*RATE).toLocaleString('pt-BR')}`
+  );
+  str = str.replace(/\s*USD/g, '');
+  return str;
+}
+
+// Converte texto da sidebar ao carregar
+document.addEventListener('DOMContentLoaded', () => {
+  function walkText(node) {
+    if (node.nodeType === 3) {
+      node.textContent = toReal(node.textContent);
+    } else if (node.nodeType === 1 && !['SCRIPT','STYLE'].includes(node.tagName)) {
+      node.childNodes.forEach(walkText);
+    }
+  }
+  walkText(document.querySelector('.sidebar'));
+});
+
+/* ===================== MODAL ===================== */
+function starsHTML(n){
+  if(!n) return '';
+  return '⭐'.repeat(n);
+}
+
+function renderTransport(arr){
+  if(!arr||!arr.length) return '<div style="font-size:0.72rem;color:#718096;padding:4px 0">Ponto de chegada — sem transporte específico listado.</div>';
+  return arr.map(t=>`
+    <div class="transport-card ${t.type}">
+      <div class="tc-header">
+        <span class="tc-mode">${t.icon}</span>
+        <div class="tc-name">${t.type==='bus'?'Ônibus':t.type==='car'?'Carro Alugado':'Voo'} · ${t.operator}</div>
+        <div class="tc-price">${toReal(t.price)}</div>
+      </div>
+      <div class="tc-grid">
+        <div class="tc-item">Duração: <span>${t.duration}</span></div>
+        <div class="tc-item">Modo: <span>${t.type==='bus'?'🚌 Ônibus':t.type==='car'?'🚗 Carro':' ✈️ Voo'}</span></div>
+      </div>
+      ${t.note ? `<div class="tc-note${t.type==='air'?' blue':''}">${t.note}</div>` : ''}
+      ${t.url ? `<a class="tc-link" href="${t.url}" target="_blank">Ver passagens / comparar →</a>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderAccom(arr){
+  if(!arr||!arr.length) return '<div style="font-size:0.72rem;color:#718096;padding:4px 0">Hospedagem não listada para este ponto — use como passagem.</div>';
+  const catLabel = {budget:'💚 Econômico', mid:'🔵 Preço médio', top:'⭐ Muito bem avaliado'};
+  let html='', prevCat=null;
+  arr.forEach(a=>{
+    if(a.cat && a.cat!==prevCat){
+      html+=`<div style="font-size:0.6rem;font-weight:800;color:#718096;letter-spacing:1px;text-transform:uppercase;margin:10px 0 5px;padding-bottom:3px;border-bottom:1px solid #0f3460">${catLabel[a.cat]||a.cat}</div>`;
+      prevCat=a.cat;
+    }
+    html+=`
+    <div class="accom-card">
+      <span class="accom-badge ${a.type}">${a.type==='booking'?'Booking':'Airbnb'}</span>
+      <div class="accom-info">
+        <div class="accom-name">${a.name}</div>
+        ${a.stars ? `<div class="accom-stars">${starsHTML(a.stars)}</div>` : ''}
+        ${a.rating ? `<div style="font-size:0.65rem;color:#68d391">Nota ${a.rating}/10</div>` : ''}
+        <div class="accom-note">${a.note}</div>
+      </div>
+      <div class="accom-price">${toReal(a.price)}</div>
+    </div>`;
+  });
+  return html;
+}
+
+function openDetail(i){
+  const d = locationData[i];
+  const [lat,lng] = coords[i];
+
+  map.flyTo([lat,lng], 9, {duration:1.2});
+
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-photo-wrap">
+      <img src="${d.photo}" alt="${d.name}"
+           onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#0f3460,#e94560)'">
+      <div class="modal-photo-overlay"></div>
+      <div class="modal-photo-title">${d.emoji} ${d.name}</div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-desc">${d.desc}</div>
+
+      <div class="modal-section">🚀 Como Chegar · Transporte</div>
+      ${renderTransport(d.transport)}
+
+      <div class="modal-section">🏨 Onde Ficar · Hospedagem</div>
+      ${renderAccom(d.accommodation)}
+
+      <div style="font-size:0.6rem;color:#4a5568;margin-top:12px;text-align:center">
+        Preços em R$ · Câmbio US$ 1 = R$ 5,00 (17/04/2026) · Valores aproximados · Verifique disponibilidade antes de reservar
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ===================== TABS ===================== */
+function showTab(id){
+  const ids=['base','saida','opt1','opt2','opt3'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',ids[i]===id));
+  document.querySelectorAll('.option-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>
